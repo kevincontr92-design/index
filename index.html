@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UN DETALLE PARA TI</title>
+    <style>
+        :root {
+            --color-principal: #ff4d6d;
+            --color-secundario: #ff85a1;
+            --fondo: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--fondo);
+            font-family: 'Arial Rounded MT Bold', sans-serif;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        /* Corazones de fondo */
+        .bg-heart {
+            position: absolute;
+            color: var(--color-secundario);
+            opacity: 0.3;
+            animation: float-bg 5s infinite ease-in;
+            z-index: -1;
+        }
+
+        @keyframes float-bg {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Contenedor principal */
+        .wrapper {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .wrapper:hover { transform: scale(1.05); }
+
+        /* El Sobre */
+        .envelope {
+            position: relative;
+            width: 250px;
+            height: 180px;
+            background: var(--color-principal);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 125px solid transparent;
+            border-right: 125px solid transparent;
+            border-top: 100px solid #c9184a;
+            transition: 0.5s;
+            transform-origin: top;
+            z-index: 3;
+        }
+
+        .open-envelope::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* La Carta */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 230px;
+            height: 160px;
+            background: white;
+            border-radius: 5px;
+            padding: 15px;
+            box-sizing: border-box;
+            transition: 0.5s;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .open-envelope .letter {
+            transform: translateY(-120px);
+            height: 220px;
+        }
+
+        .letter h2 {
+            font-size: 18px;
+            color: var(--color-principal);
+            margin: 0;
+        }
+
+        .letter p {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        /* Botón de música */
+        #music-btn {
+            margin-top: 50px;
+            padding: 10px 20px;
+            border: none;
+            background: var(--color-principal);
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            display: none; /* Se activa con JS */
+            z-index: 10;
+        }
+
+        /* Lluvia de sombrillas interactiva */
+        .umbrella {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            animation: fall 4s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body onclick="startExperience()">
+
+    <iframe style="display:none" width="0" height="0" id="player" 
+    src="https://www.youtube.com/embed/CvBfHwUxHIk?autoplay=1&enablejsapi=1" 
+    frameborder="0"></iframe>
+
+    <div class="wrapper" id="main-container">
+        <div class="envelope" id="envelope-box">
+            <div class="letter">
+                <h2>PARA: MALU</h2>
+                <p>¨GRACIAS POR TU AMISTAD ERES UNA PERSONITA MUY LINDA. I MISS YOU</p>
+                <span style="font-size: 25px;">❤️</span>
+            </div>
+        </div>
+        <h3 id="instruction" style="color: #c9184a; margin-top: 20px;">TOCA PARA ABRIR</h3>
+    </div>
+
+    <script>
+        function startExperience() {
+            // Abrir el sobre
+            document.getElementById('envelope-box').classList.add('open-envelope');
+            document.getElementById('instruction').innerText = "ERES ESPECIAL";
+            
+            // Iniciar efectos de sombrillas
+            createUmbrellas();
+            
+            // Los navegadores bloquean el audio automático, esto intenta activarlo
+            const player = document.getElementById('player');
+            player.src += "&autoplay=1";
+        }
+
+        function createUmbrellas() {
+            setInterval(() => {
+                const umbrella = document.createElement('div');
+                umbrella.className = 'umbrella';
+                umbrella.innerHTML = '☂️';
+                umbrella.style.left = Math.random() * 100 + 'vw';
+                umbrella.style.top = '-50px';
+                umbrella.style.opacity = Math.random();
+                document.body.appendChild(umbrella);
+                
+                setTimeout(() => umbrella.remove(), 4000);
+            }, 300);
+        }
+
+        // Corazones de fondo constantes
+        setInterval(() => {
+            const h = document.createElement('div');
+            h.className = 'bg-heart';
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }, 500);
+    </script>
+</body>
+</html>
